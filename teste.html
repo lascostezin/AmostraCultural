@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banner Carrossel Simples</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .carrossel {
+      position: relative;
+      width: 100%;
+      max-width: 100vw;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      height: 100%;
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide1 {
+      background-image: url('https://via.placeholder.com/800x400/ff6f61/fff?text=Slide+1');
+    }
+    .slide2 {
+      background-image: url('https://via.placeholder.com/800x400/6b5b95/fff?text=Slide+2');
+    }
+    .slide3 {
+      background-image: url('https://via.placeholder.com/800x400/88b04b/fff?text=Slide+3');
+    }
+    /* Botões */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.4);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 0 15px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .nav-btn:hover {
+      background: rgba(0,0,0,0.7);
+    }
+    .prev {
+      left: 10px;
+      border-radius: 0 5px 5px 0;
+    }
+    .next {
+      right: 10px;
+      border-radius: 5px 0 0 5px;
+    }
+    /* Indicadores */
+    .indicators {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+    }
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 6px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .dot.active {
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carrossel">
+    <div class="slides" id="slides">
+      <div class="slide slide1"></div>
+      <div class="slide slide2"></div>
+      <div class="slide slide3"></div>
+    </div>
+
+    <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+    <button class="nav-btn next" id="nextBtn">&#10095;</button>
+
+    <div class="indicators" id="indicators">
+      <span class="dot" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = dots.length;
+    let currentIndex = 0;
+    let interval = null;
+
+    function showSlide(index) {
+      if(index < 0) index = totalSlides - 1;
+      if(index >= totalSlides) index = 0;
+      currentIndex = index;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentIndex - 1);
+    }
+
+    // Eventos nos botões
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      nextSlide();
+      resetInterval();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      prevSlide();
+      resetInterval();
+    });
+
+    // Eventos nos indicadores
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        const index = parseInt(e.target.getAttribute('data-index'));
+        showSlide(index);
+        resetInterval();
+      });
+    });
+
+    // Auto slide a cada 4 segundos
+    function startInterval() {
+      interval = setInterval(nextSlide, 4000);
+    }
+
+    function resetInterval() {
+      clearInterval(interval);
+      startInterval();
+    }
+
+    // Inicializa
+    showSlide(0);
+    startInterval();
+  </script>
+
+</body>
+</html>

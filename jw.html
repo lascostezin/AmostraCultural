@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrenaline Series - John Wick</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CONFIGURAÇÕES GLOBAIS
+           ========================================================================== */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #0B0B0B; /* Fundo mais escuro */
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           SEÇÃO HERO (JOHN WICK)
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 90vh; /* Altura ajustada para o destaque */
+            display: grid;
+            align-items: center; /* Alinha o conteúdo verticalmente */
+        }
+
+        /* Garante que os filhos da grid ocupem o mesmo espaço */
+        .hero-section > * {
+            grid-area: 1 / 1;
+        }
+
+        .hero-background-image {
+            width: 100%;
+            height: 100%;
+            /* IMAGEM PÚBLICA DO JOHN WICK */
+            background-image: url('/img/jw3-capa-b9.jpg');
+            background-size: cover;
+            background-position: center 30%; /* Ajuste a posição para focar no John Wick */
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        /* Gradiente para escurecer o lado esquerdo e permitir a leitura */
+        .hero-section::before {
+            content: '';
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #0B0B0B 35%, rgba(11, 11, 11, 0.7) 60%, transparent 85%);
+            z-index: 2;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 3; /* Conteúdo textual fica no topo */
+            max-width: 600px; /* Largura ajustada para o logo e botões */
+            padding-left: 6%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* ==========================================================================
+           DETALHES DO CONTEÚDO HERO
+           ========================================================================== */
+        .header-brand {
+            font-size: 14px;
+            font-weight: 500;
+            color: #c7c7c7;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px; /* Espaçamento menor para "Adrenaline Series" */
+        }
+
+        .john-wick-logo {
+            width: 450px; /* Tamanho do logo John Wick ajustado */
+            height: auto;
+            margin-top: 0;
+            margin-bottom: 30px; /* Mais espaço após o logo */
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px; /* Espaçamento entre os botões */
+            margin-bottom: 30px; /* Espaço antes da sinopse */
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-play {
+            background-color: #ffffff;
+            color: #0B0B0B;
+        }
+
+        .btn-play:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-info {
+            background-color: rgba(119, 119, 119, 0.5); /* Mais transparente */
+            color: #ffffff;
+        }
+
+        .btn-info:hover {
+            background-color: rgba(119, 119, 119, 0.7);
+        }
+
+        .play-icon {
+            width: 16px; /* Tamanho do ícone de play */
+            height: 16px;
+        }
+
+        .movie-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #a8a8a8;
+            font-weight: 400;
+            max-width: 500px; /* Limita a largura do texto */
+        }
+
+        /* ==========================================================================
+           SEÇÃO DE RECOMENDAÇÕES (FILMES INFERIORES)
+           ========================================================================== */
+        .recommendations-section {
+            padding: 40px 6%;
+            margin-top: -50px; /* Leve sobreposição */
+            position: relative;
+            z-index: 4;
+            background-color: transparent; /* Permanece transparente para o fundo */
+        }
+
+        .poster-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #333 #0B0B0B;
+        }
+        
+        .poster-grid::-webkit-scrollbar { height: 8px; }
+        .poster-grid::-webkit-scrollbar-track { background: #0B0B0B; }
+        .poster-grid::-webkit-scrollbar-thumb { background-color: #222; border-radius: 10px; border: 2px solid #0B0B0B; }
+
+        .poster-item {
+            flex-shrink: 0;
+            width: 240px; /* Largura dos cards */
+            height: 140px; /* Altura fixa para simular a imagem, que mostra cards mais largos e baixos */
+            background-color: #1a1a1a; /* Cor de fundo para os cards vazios */
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+            display: flex; /* Para centralizar o conteúdo se houver */
+            justify-content: center;
+            align-items: center;
+            color: #ccc;
+            font-size: 1.2em;
+        }
+
+        .poster-item:hover {
+            transform: scale(1.04);
+            cursor: pointer;
+        }
+        /* Remover a imagem se os cards inferiores estão vazios */
+        .poster-item.empty {
+            background-color: #1a1a1a; /* Cor de fundo para os cards vazios */
+            border: 1px solid #333;
+        }
+        .poster-item.empty img {
+            display: none; /* Esconde a tag img se o card é vazio */
+        }
+    </style>
+</head>
+<body>
+
+    <main class="streaming-ui">
+        <section class="hero-section">
+            <div class="hero-background-image"></div>
+            <div class="hero-content-wrapper">
+                <div class="header-brand"><button onclick="window.location.href='./index2.html';" class="hover:underline hover:transition font-bold text-white">CineTech Filmes</button></div>
+                
+                <img src="./img/jw_logo.svg" alt="John Wick Logo" class="john-wick-logo">
+
+                <div class="action-buttons">
+                    <button class="btn btn-play">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        Assistir
+                    </button>
+                    <button class="btn btn-info">Saiba Mais</button>
+                </div>
+
+                <p class="movie-description">
+    John Wick, um lendário assassino aposentado, vive em luto pela morte de sua esposa. Quando o filho de um mafioso rouba seu carro e mata o cachorrinho — um último presente dela —, John é forçado a retornar ao mundo do crime para uma caçada implacável por vingança, aterrorizando o submundo que um dia o temeu como o "Bicho-Papão".
+
+
+                </p>
+            </div>
+        </section>
+
+        <section class="recommendations-section">
+            <div class="poster-grid">
+                <div class="poster-item empty"></div>
+                <div class="poster-item empty"></div>
+                <div class="poster-item empty"></div>
+                <div class="poster-item empty"></div>
+                <div class="poster-item empty"></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

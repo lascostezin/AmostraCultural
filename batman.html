@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTechFilmes - The Batman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CONFIGURAÇÕES GLOBAIS
+           ========================================================================== */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #0B0B0B;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* NOVO: Div para o papel de parede fixo */
+        .page-background {
+            position: fixed; /* Fica fixo durante a rolagem */
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('/img/the-batman-2-com-robert-pattinson-ganha-previsao-para-inicio-de-filmagens.jpg');
+            background-size: cover;
+            background-position: center 20%;
+            background-repeat: no-repeat;
+            z-index: -1; /* Fica atrás de todo o conteúdo */
+        }
+
+        /* ==========================================================================
+           SEÇÃO HERO (AGORA SEM IMAGEM PRÓPRIA)
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 85vh; /* Altura para o conteúdo inicial */
+            display: flex; /* Simplificado para alinhar o conteúdo */
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 6%;
+            box-sizing: border-box;
+        }
+
+        /* O gradiente agora fica na própria seção para garantir a leitura */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #0B0B0B 30%, rgba(11, 11, 11, 0.7) 55%, transparent 75%);
+            z-index: 1;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 2; /* Fica acima do gradiente */
+            max-width: 500px;
+        }
+
+        /* ==========================================================================
+           DETALHES DO CONTEÚDO HERO (sem alterações)
+           ========================================================================== */
+        .header-brand { font-size: 14px; font-weight: 500; color: #c7c7c7; letter-spacing: 1.5px; margin-bottom: 20px; }
+        .the-batman-logo { width: 300px; height: auto; margin-bottom: 20px; }
+        .movie-meta-info { display: flex; align-items: center; gap: 16px; font-size: 14px; color: #b3b3b3; margin-bottom: 25px; font-weight: 500; }
+        .match-percentage { color: #46d369; font-weight: 700; }
+        .quality-tag { background-color: rgba(119, 119, 119, 0.3); padding: 3px 9px; border-radius: 3px; font-size: 13px; color: #dcdcdc; }
+        .star-rating { color: #46d369; }
+        .recent-add-title { font-size: 18px; font-weight: 500; color: #ffffff; margin-top: 15px; margin-bottom: 10px; }
+        .movie-description { font-size: 15px; line-height: 1.6; color: #a8a8a8; font-weight: 400; }
+
+        /* ==========================================================================
+           SEÇÃO DE RECOMENDAÇÕES
+           ========================================================================== */
+        .recommendations-section {
+            position: relative;
+            padding: 40px 6%; /* Espaçamento ajustado */
+            /* NOVO: Fundo semi-transparente para legibilidade */
+            background-color: rgba(11, 11, 11, 0.8);
+            backdrop-filter: blur(5px); /* Efeito de desfoque sutil no fundo */
+            z-index: 2;
+        }
+
+        .recommendations-title { font-size: 22px; font-weight: 500; margin-bottom: 15px; }
+        .poster-grid { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: #333 #0B0B0B; }
+        .poster-grid::-webkit-scrollbar { height: 8px; }
+        .poster-grid::-webkit-scrollbar-track { background: transparent; }
+        .poster-grid::-webkit-scrollbar-thumb { background-color: #222; border-radius: 10px; border: 2px solid #0B0B0B; }
+        .poster-item { flex-shrink: 0; width: 240px; border-radius: 6px; overflow: hidden; transition: transform 0.25s ease; }
+        .poster-item:hover { transform: scale(1.04); cursor: pointer; }
+        .poster-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="page-background"></div>
+
+    <main class="streaming-ui">
+        <section class="hero-section">
+            <div class="hero-content-wrapper">
+                <div class="header-brand"><button onclick="window.location.href='./index2.html';" class="hover:underline hover:transition font-bold text-white">CineTech Filmes</button></div>
+                
+                <img src="/img/coringa-3_d4yh.png" alt="The Batman Logo" class="the-batman-logo">
+
+                <div class="movie-meta-info">
+                    <span class="match-percentage">97% Match</span>
+                    <span class="year">2022</span>
+                    <span class="quality-tag">4K-HD</span>
+                    <span class="duration">120 minutos</span>
+                    <span class="star-rating">5 ★</span>
+                </div>
+
+                <h3 class="recent-add-title">Adicionado recentemente</h3>
+                <p class="movie-description">
+                    Situado durante o segundo ano de Batman como combatente do crime, o filme o encontra investigando a corrupção de Gotham enquanto caça o Charada, um assassino em série que tem como alvo as figuras de elite da cidade. Batman se aprofunda nos segredos obscuros da cidade, confrontando a própria história de sua família e os laços com o submundo, enquanto tenta decifrar os enigmas do assassino. Sua jornada o leva a alianças inesperadas e a questionar os limites entre a justiça e a vingança.
+                </p>
+            </div>
+        </section>
+
+        <section class="recommendations-section">
+            <h2 class="recommendations-title">Recomendados</h2>
+            <div class="poster-grid">
+                <div class="poster-item">
+                    <img src="/img/images1.jpeg" alt="Batman Begins Poster">
+                </div>
+                <div class="poster-item">
+                    <img src="/img/28376df49fc673870a1ab32654db82c4112a7ade5e55b3c6a4a3f21ca7daffa5.jpg" alt="John Wick 2 Poster">
+                </div>
+                <div class="poster-item">
+                    <img src="/img/images2.jpeg" alt="The Dark Knight Rises Poster">
+                </div>
+                <div class="poster-item">
+                    <img src="/img/images4.jpeg" alt="John Wick 4 Poster">
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

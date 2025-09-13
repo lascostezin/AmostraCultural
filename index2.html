@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CineTechFilmes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="./css/index2.css">
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+</head>
+<body class="relative">
+
+  <header class="max-w-7xl mx-auto px-6 pt-10 sm:flex sm:justify-between sm:items-center">
+    <h1 class="text-4xl font-bold red-text select-none mb-6 sm:mb-0">CINETECH</h1>
+    <nav class="space-x-6 text-sm uppercase tracking-wide font-semibold">
+      <button onclick="window.location.href='./desenvolvedor.html';" class="hover:underline hover:text-red-700 transition">DESENVOLVEDORES</button>
+      <button onclick="window.location.href='./catalogo.html';" class="hover:underline hover:text-red-700 transition">CATALOGO</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+    <!-- Carousel Section -->
+
+    <div class="carrossel">
+    <div class="slides" id="slides">
+      <div class="slide slide1"><img src="./img/Vector.png" alt="John Wick 1"></div>
+      <div class="slide slide2"><img src="./img/Vector (1).png" alt="John Wick 1"></div>
+      <div class="slide slide3"><img src="./img/Vector (2).png" alt="John Wick 1"></div>
+    </div>
+
+    <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+    <button class="nav-btn next" id="nextBtn">&#10095;</button>
+
+    <div class="indicators" id="indicators">
+      <span class="dot" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+    </div>
+  </div>
+    
+      <h2 class="section-title">Filmes de Ação</h2>
+      <p class="max-w-3xl mx-auto text-center text-gray-300 leading-relaxed mb-6">
+        um conjunto de características que colocam o espectador em uma jornada de alta intensidade e </br>
+        constante movimento. O foco principal está nos confrontos físicos, que podem variar entre lutas </br>
+        corpo a corpo, perseguições em alta velocidade, tiroteios e grandes explosões.
+      </p>
+      <div class="flex justify-center">
+        <button onclick="window.location.href='./catalogo.html';" class="btn-red px-8 py-2 rounded-lg font-semibold select-none" type="button" aria-label="Nossos Filmes">Nossos Filmes</button>
+      </div>
+
+      <div class="mt-10 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-gray-300 font-medium">
+        <div class="card-bg p-4">
+          <h3 class="font-bold mb-2">Os Objetivos</h3>
+          <p>é identificar os elementos que definem um filme de ação, como sequências de combate, ritmo acelerado e protagonistas habilidosos.</p>
+        </div>
+        <div class="card-bg p-4">
+          <h3 class="font-bold mb-2">Os Motivos</h3>
+          <p>uma focada no realismo e no suspense policial, e outra na ação estilizada e coreografada.</p>
+        </div>
+        <div class="card-bg p-4">
+          <h3 class="font-bold mb-2">As Metas</h3>
+          <p>Nos buscamos demonstrar como os filmes e séries, cada uma à sua maneira, redefiniram e popularizaram o cinema de ação no século XXI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informacao Section -->
+    <section class="mb-20">
+      <h2 class="section-title">Sobre Nos</h2>
+      <p class="text-center text-gray-300 font-semibold uppercase tracking-wide mb-6">
+        Os verdadeiros filmes de ação</br>
+        Reunidos em um só lugar.
+      </p>
+      <div class="flex flex-col md:flex-row md:justify-center md:gap-12 text-gray-300 max-w-5xl mx-auto mb-12">
+        <div class="md:w-1/3 mb-8 md:mb-0">
+          <h4 class="font-bold mb-2">A trilogia de Christopher Nolan</h4>
+          <p>provou que filmes de super-heróis podem ser complexos, sombrios e realistas, utilizando a ação como uma consequência de conflitos morais e psicológicos profundos.</p>
+        </div>
+        <div class="md:w-1/3 mb-8 md:mb-0">
+          <h4 class="font-bold mb-2">John Wick</h4>
+          <p>celebrou a ação em sua forma mais pura e técnica. Com coreografias inovadoras e uma direção precisa, a franquia elevou o padrão das cenas de luta em Hollywood e criou um universo fascinante que cativou milhões de fãs.</p>
+        </div>
+        <div class="md:w-1/3">
+          <h4 class="font-bold mb-2">Batman e John Wick</h4>
+          <p>demonstram que o cinema de ação, quando bem realizado, vai muito além de explosões e tiroteios.</p>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <button onclick="window.location.href='./quiz.html';" class="btn-red px-8 py-2 rounded-lg font-semibold select-none" type="button" aria-label="Desenvolvedor">Quem é você?</button>
+      </div>
+    </section>
+
+    <!-- Novas Vendas Section -->
+    <section>
+      <h2 class="section-title">Em Alta</h2>
+      <div class="flex flex-col md:flex-row max-w-6xl mx-auto gap-12 text-gray-300">
+        <!-- Left column red squares -->
+        <div class="grid grid-cols-2 gap-4 md:w-1/3">
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img class="imgquad" src="./img/jw1.jpg" alt="John Wick 1"></div>
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img  class="imgquad" src="./img/jw2.webp" alt="John Wick 2"></div>
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img class="imgquad" src="./img/jw3.jpg" alt="John Wick 3"></div>
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img class="imgquad" src="./img/jw4.webp" alt="John Wick 4"></div>
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img class="imgquad" src="./img/bt1.png" alt="John Wick 1"></div>
+          <div class="rounded-lg aspect-[4/3] shadow-lg shadow-red-700/70"><img class="imgquad" src="./img/bt2.jpg" alt="John Wick 1"></div>
+        </div>
+        <!-- Right column text blocks -->
+        <div class="md:w-2/3 space-y-10">
+          <div>
+            <h4 class="font-bold mb-2">John Wick</h4>
+            <p>é um ex-assassino de elite que volta à ativa em busca de vingança após criminosos matarem seu cachorro último presente de sua falecida esposa.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">Batman</h4>
+            <p>é o alter ego de Bruce Wayne, um bilionário traumatizado pela morte dos pais que decide combater o crime em Gotham City. Usando sua inteligência, tecnologia avançada e habilidades de combate, ele enfrenta vilões icônicos como Coringa e Charada.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2">John Wick e Batman</h4>
+            <p>Tanto John Wick quanto Batman são figuras solitárias movidas por perdas pessoais profundas. Enquanto Wick age fora da lei como um vingador letal, Batman segue um código moral rígido, evitando matar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-red-900 text-white text-center p-4">
+    ©2025 Direitos reservados
+  </footer>
+  </main>
+  
+  <script src="./js/index.js" defer></script>
+</body>
+</html>
+
+  
